@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKOR PERTANDINGAN</title>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="judul">Skor Pertandingan</h1>
+
+        <input type="text" id="input-judul" placeholder="Masukkan Judul">
+        <button onclick="ubahJudul()">Ubah Judul</button>
+
+        <h2 id="angka-skor">0</h2>
+
+        <button onclick="tambahSkor()">Tambah (+)</button>
+        <button onclick="kurangiSkor()">Kurangi (-)</button>
+        <button onclick="resetSkor()">Reset</button>
+    </div>
+
+    <script>
+        let skor = 0;
+
+        function tambahSkor() {
+            skor = skor + 1;
+            updateTampilan();
+        }
+
+        function kurangiSkor() {
+
+            if (skor > 0) {
+                skor = skor - 1;
+            }
+
+            updateTampilan();
+        }
+
+        function resetSkor() {
+            skor = 0;
+            updateTampilan();
+        }
+
+        function ubahJudul() {
+
+            const inputJudul = document.getElementById('input-judul').value;
+            const judul = document.getElementById('judul');
+
+            judul.innerText = inputJudul;
+        }
+
+        function updateTampilan() {
+
+            const elemenSkor = document.getElementById('angka-skor');
+            elemenSkor.innerText = skor;
+
+            if (skor > 10) {
+                elemenSkor.style.color = "red";
+            } else {
+                elemenSkor.style.color = "black";
+            }
+        }
+    </script>
+
+</body>
+</html>
